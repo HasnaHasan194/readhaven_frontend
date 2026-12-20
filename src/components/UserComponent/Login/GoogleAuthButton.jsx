@@ -22,14 +22,14 @@ const GoogleAuthButton = () => {
        const response = await loginWithGoogle(result?.user.displayName,result?.user.email);
         if(response.success)
         {
+          dispatch(UserLogin({name:result?.user.displayName,email:result?.user.email}))
+          message.success(response.message)
           const from = location.state?.from || '/'
           navigate(from, { replace: true })
         }
-        message.success(response.message)
-        dispatch(UserLogin({name:result?.user.displayName,email:result?.user.email}))
     }
     catch(err){
-        message.error(err.message)
+        message.error(err?.message || "Google sign-in failed. Please try again.")
     }
   }
 
